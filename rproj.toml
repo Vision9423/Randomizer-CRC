@@ -1,0 +1,12 @@
+[project]
+name = "Randomizer-CRC"
+version = "0.1.0"
+type = "project"
+
+[dependencies]
+R = ">= 4.6"
+shiny = "*"
+box = "*"
+bslib = "*"
+shinyFeedback = "*"
+shinyjs = "*"

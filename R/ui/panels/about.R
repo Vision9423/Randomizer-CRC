@@ -1,10 +1,18 @@
+# R/ui/panels/about[panel_about],
+
+box::use(
+  bsl = bslib,
+  sh = shiny,
+)
+
 # о приложении
-panel_about <- nav_panel(
+#' @export
+panel_about <- bsl$nav_panel(
   title = 'О приложении',
   value = 'about',
   
-  div(class = "container my-5",
-      includeMarkdown('www/about.md')
+  sh$div(class = "container my-5",
+      sh$includeMarkdown('www/about.md')
   )
   
 )

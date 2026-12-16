@@ -1,8 +1,17 @@
-ui_settings <- tagList(
+# R/ui/ui_settings[ui_settings],
+
+box::use(
+  sh = shiny,
+  shf = shinyFeedback,
+  shjs = shinyjs,
+)
+
+#' @export
+ui_settings <- sh$tagList(
   
   # предупреждения о незаполненных полях
-  useShinyFeedback(),
+  shf$useShinyFeedback(),
   
   # использовать shinyjs
-  useShinyjs()
+  shjs$useShinyjs()
 )
