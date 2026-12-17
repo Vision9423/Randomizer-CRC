@@ -1,4 +1,4 @@
-# R/ui/panels/about[panel_about],
+# app/ui/panels/about[panel_about],
 
 box::use(
   bsl = bslib,

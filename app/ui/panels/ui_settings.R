@@ -1,4 +1,4 @@
-# R/ui/ui_settings[ui_settings],
+# app/ui/panels/ui_settings[ui_settings],
 
 box::use(
   sh = shiny,

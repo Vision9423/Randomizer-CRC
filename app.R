@@ -3,9 +3,6 @@
 # library(labelled)
 # library(gt)
 # library(gtsummary)
-# library(DBI)
-# library(RMariaDB)
-# library(pool)
 # library(DT)
 # library(shinymanager)
 # library(shinybusy)
@@ -18,8 +15,17 @@ box::use(
   sh = shiny,
 )
 
+box::use(
+  app / db[connect_db, close_pool_on_exit],
+)
+
 options(
   spinner.type = 6
 )
+
+db <- connect_db()
+
+db$pool |> 
+  close_pool_on_exit()
 
 sh$shinyApp(ui = ui, server = server)
