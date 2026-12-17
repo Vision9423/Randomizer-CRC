@@ -63,7 +63,7 @@ server <- function(db) {
     user_base <- get_credentials(db)
 
     logout_init <- sh$reactive({
-      isTRUE(input$exit_confirm)
+      if (isTRUE(input$exit_confirm)) TRUE
     })
 
     # авторизация в приложение
