@@ -1,22 +1,10 @@
-# library(tidyverse, warn.conflicts = FALSE)
-# library(plotly)
-# library(labelled)
-# library(gt)
-# library(gtsummary)
-# library(DT)
-# library(shinymanager)
-# library(shinybusy)
-# library(shinycssloaders)
-# library(shinyWidgets)
-# library(bsicons)
-# library(Minirand)
+options(box.path = getwd())
 
 box::use(
   sh = shiny,
-)
-
-box::use(
-  app / db[connect_db, close_pool_on_exit],
+  pool[poolClose],
+  app / logic / db[connect_db],
+  app / main[ui, server],
 )
 
 options(
@@ -25,7 +13,6 @@ options(
 
 db <- connect_db()
 
-db$pool |> 
-  close_pool_on_exit()
+sh$onStop(function() poolClose(db$pool))
 
-sh$shinyApp(ui = ui, server = server)
+sh$shinyApp(ui = ui, server = server(db))

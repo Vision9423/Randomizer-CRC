@@ -1,8 +1,15 @@
+box::use(
+  sh = shiny,
+  bsl = bslib,
+  shjs = shinyjs,
+  sa = shinyauthr,
+)
+
 # авторизация
-panel_auth_hidden <- nav_panel_hidden(
-  value = 'auth',
-  
-  shinyauthr::loginUI(
+#' @export
+panel_auth_hidden <- bsl$nav_panel_hidden(
+  value = "auth",
+  sa$loginUI(
     id = "login",
     title = "Авторизация",
     user_title = "Логин",
@@ -10,24 +17,22 @@ panel_auth_hidden <- nav_panel_hidden(
     login_title = "Войти",
     error_message = "Неверный логин или пароль!"
   )
-  
 )
 
-
-panel_login_buttons <- nav_item(
-  div(
-    actionButton(
+#' @export
+panel_login_buttons <- bsl$nav_item(
+  sh$div(
+    sh$actionButton(
       "login_btn",
       "Войти",
-      icon = icon("right-to-bracket"),
+      icon = sh$icon("right-to-bracket"),
       class = "btn-success"
-      ),
-    
-    hidden(
-      actionButton(
+    ),
+    shjs$hidden(
+      sh$actionButton(
         "exit_btn",
         "Выйти",
-        icon = icon("right-to-bracket"),
+        icon = sh$icon("right-from-bracket"),
         class = "btn-danger"
       )
     )
