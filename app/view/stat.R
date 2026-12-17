@@ -40,7 +40,7 @@ ui <- function(id) {
     ),
     bsl$nav_panel(
       title = "Статистика по группе",
-      value = "stat_by_treatment",
+      value = "treatment_tab",
       bsl$card(
         bsl$card_header(
           class = "bg-dark",
@@ -48,14 +48,14 @@ ui <- function(id) {
         ),
         bsl$card_body(
           shcss$withSpinner(
-            gt$gt_output(ns("stat_by_treatment"))
+            sh$htmlOutput(ns("stat_by_treatment"))
           )
         )
       )
     ),
     bsl$nav_panel(
       title = "Статистика по центру",
-      value = "stat_by_center",
+      value = "center_tab",
       bsl$card(
         bsl$card_header(
           class = "bg-dark",
@@ -63,7 +63,7 @@ ui <- function(id) {
         ),
         bsl$card_body(
           shcss$withSpinner(
-            gt$gt_output(ns("stat_by_center"))
+            sh$htmlOutput(ns("stat_by_center"))
           )
         )
       )
